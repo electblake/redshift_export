@@ -1,0 +1,7 @@
+*.zip
+*.sql
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+exports
