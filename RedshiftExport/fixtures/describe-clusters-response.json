@@ -1,0 +1,122 @@
+{
+  "Clusters": [
+    {
+      "ClusterIdentifier": "northone-backoffice-core-prod-redshiftcluster-1fgeptaajucrt",
+      "NodeType": "ra3.large",
+      "ClusterStatus": "available",
+      "ClusterAvailabilityStatus": "Available",
+      "MasterUsername": "northone",
+      "DBName": "backoffice-prod",
+      "Endpoint": {
+        "Address": "northone-backoffice-core-prod-redshiftcluster-1fgeptaajucrt.chw7w5byotnx.us-east-1.redshift.amazonaws.com",
+        "Port": 5439,
+        "VpcEndpoints": [
+          {
+            "VpcEndpointId": "vpce-015a6a2eafcc26b0b",
+            "VpcId": "vpc-09a705e795bb7c663",
+            "NetworkInterfaces": [
+              {
+                "NetworkInterfaceId": "eni-05c13a18b9809f0c7",
+                "SubnetId": "subnet-068f009e5b526d722",
+                "PrivateIpAddress": "10.0.10.27",
+                "AvailabilityZone": "us-east-1a"
+              },
+              {
+                "NetworkInterfaceId": "eni-0aa41cb7e5e0667db",
+                "SubnetId": "subnet-080e10cd95e0c3e20",
+                "PrivateIpAddress": "10.0.20.173",
+                "AvailabilityZone": "us-east-1b"
+              }
+            ]
+          }
+        ]
+      },
+      "ClusterCreateTime": "2025-11-28T08:10:18.211000+00:00",
+      "AutomatedSnapshotRetentionPeriod": 3,
+      "ManualSnapshotRetentionPeriod": -1,
+      "ClusterSecurityGroups": [],
+      "VpcSecurityGroups": [
+        {
+          "VpcSecurityGroupId": "sg-0f9eafaf418ae9cfc",
+          "Status": "active"
+        },
+        {
+          "VpcSecurityGroupId": "sg-0c55d310cc0871f5b",
+          "Status": "active"
+        }
+      ],
+      "ClusterParameterGroups": [
+        {
+          "ParameterGroupName": "default.redshift-2.0",
+          "ParameterApplyStatus": "in-sync"
+        }
+      ],
+      "ClusterSubnetGroupName": "northone-backoffice-core-prod-redshiftreposubnetgroup-17v0uvpoxtooi",
+      "VpcId": "vpc-09a705e795bb7c663",
+      "AvailabilityZone": "us-east-1b",
+      "PreferredMaintenanceWindow": "sat:10:30-sat:11:00",
+      "PendingModifiedValues": {},
+      "ClusterVersion": "1.0",
+      "AllowVersionUpgrade": true,
+      "NumberOfNodes": 2,
+      "PubliclyAccessible": true,
+      "Encrypted": true,
+      "ClusterPublicKey": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCnJrWNLtsXHb21IBZHI8izwQVmAHttlB/dbM0p6D9T6f27xfi96lwWsKYyktNnYTqKjkSKYQDvZHN2jdXcZoQeqelZjAjSG5zmSyMhO6oEJaKRhnuPFm1isLBeFyOE3OQGn+i0SWPROVN4HoO2+tnbJ8dyn9wgjeJwSrg4nKFoueVXe7UzS7CTl7l5O5p+1n3Og5+pk/bVH9aQEBfOZ0DKbPlK+fEegGYcdR8nFs3XCjQKlWjW9fmOShGdprp2dZSr2Ar2azW66eD2o7uS8qQo2g9SpfziKv278U/zaTZkmC9C2CrrNKWrnTIYZN7bx4GDVcJg4P3k0Kp/eXgp8Flf Amazon-Redshift\n",
+      "ClusterNodes": [
+        {
+          "NodeRole": "LEADER",
+          "PrivateIPAddress": "10.0.20.23",
+          "PublicIPAddress": "3.222.96.172"
+        },
+        {
+          "NodeRole": "COMPUTE-0",
+          "PrivateIPAddress": "10.0.20.254",
+          "PublicIPAddress": "18.204.193.227"
+        },
+        {
+          "NodeRole": "COMPUTE-1",
+          "PrivateIPAddress": "10.0.20.84",
+          "PublicIPAddress": "35.169.48.143"
+        }
+      ],
+      "ElasticIpStatus": {
+        "ElasticIp": "52.4.220.246",
+        "Status": "active"
+      },
+      "ClusterRevisionNumber": "198462",
+      "Tags": [
+        {
+          "Key": "env",
+          "Value": "prod"
+        },
+        {
+          "Key": "AppGroup",
+          "Value": "northone-backoffice"
+        },
+        {
+          "Key": "STAGE",
+          "Value": "prod"
+        }
+      ],
+      "KmsKeyId": "arn:aws:kms:us-east-1:403888327586:key/bb806a44-986c-4518-a8f7-77423b4623f3",
+      "EnhancedVpcRouting": false,
+      "IamRoles": [
+        {
+          "IamRoleArn": "arn:aws:iam::403888327586:role/lambda-s3-redshift-role",
+          "ApplyStatus": "in-sync"
+        }
+      ],
+      "MaintenanceTrackName": "current",
+      "DeferredMaintenanceWindows": [],
+      "NextMaintenanceWindowStartTime": "2026-02-28T10:30:00+00:00",
+      "AvailabilityZoneRelocationStatus": "enabled",
+      "ClusterNamespaceArn": "arn:aws:redshift:us-east-1:403888327586:namespace:495d12d2-26a8-408a-8117-ee3838b4bf24",
+      "TotalStorageCapacityInMegaBytes": 16000000,
+      "AquaConfiguration": {
+        "AquaStatus": "disabled",
+        "AquaConfigurationStatus": "auto"
+      },
+      "MultiAZ": "Disabled"
+    }
+  ]
+}

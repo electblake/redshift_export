@@ -1,6 +1,6 @@
 # RedshiftExport
 
-PowerShell module for exporting Redshift data with `UNLOAD` through AWS CLI.
+PowerShell module with thin wrappers around AWS CLI Redshift commands.
 
 Authentication is not managed by this module. Configure credentials in AWS CLI outside this module.
 
@@ -26,8 +26,8 @@ Import-Module ./RedshiftExport.psd1 -Force
 
 ## Commands
 
-- `Get-Redshift`
-- `Export-Redshift`
+- `Get-Redshift`: wraps `aws redshift describe-clusters`
+- `Export-Redshift`: wraps `aws redshift-data execute-statement` for `UNLOAD`
 
 ## Examples
 
@@ -37,38 +37,24 @@ Import-Module ./RedshiftExport.psd1 -Force
 Get-Redshift
 ```
 
-### List Redshift Serverless workgroups
-
-```powershell
-Get-Redshift -Serverless
-```
-
-### Run an UNLOAD on a provisioned cluster
+### Run UNLOAD on a provisioned cluster
 
 ```powershell
 Export-Redshift \
   -ClusterIdentifier my-cluster \
   -Database dev \
-  -DbUser awsuser \
   -SelectSql "select * from public.orders" \
   -S3Uri "s3://my-bucket/exports/orders_" \
-  -IamRoleArn "arn:aws:iam::123456789012:role/MyRedshiftRole" \
-  -Format PARQUET \
-  -AllowOverwrite \
-  -Wait
+  -IamRoleArn "arn:aws:iam::123456789012:role/MyRedshiftRole"
 ```
 
-### Run an UNLOAD on Redshift Serverless
+### Run UNLOAD on Redshift Serverless
 
 ```powershell
 Export-Redshift \
   -WorkgroupName my-workgroup \
   -Database dev \
-  -SecretArn "arn:aws:secretsmanager:us-east-1:123456789012:secret:redshift/dev" \
   -SelectSql "select * from public.orders" \
   -S3Uri "s3://my-bucket/exports/orders_" \
-  -IamRoleArn "arn:aws:iam::123456789012:role/MyRedshiftRole" \
-  -Format CSV \
-  -IncludeHeader \
-  -Wait
+  -IamRoleArn "arn:aws:iam::123456789012:role/MyRedshiftRole"
 ```
