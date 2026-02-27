@@ -1,6 +1,13 @@
-from __future__ import annotations
+from rclone_python import rclone
+from pathlib import Path
 
-from .move_backup import main
+S3_STORAGE_PATH = "s3storage:"
+GCLOUD_STORAGE_PATH = "gcloud:"
+
+
+def main() -> None:
+    rclone.set_config_file(str(Path.home() / ".config" / "rclone" / "rclone.conf"))
+    rclone.move(S3_STORAGE_PATH, GCLOUD_STORAGE_PATH, show_progress=True)
 
 
 if __name__ == "__main__":

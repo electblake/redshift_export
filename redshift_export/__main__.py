@@ -6,10 +6,12 @@ import sys
 USAGE = """Usage:
   python -m redshift_export backup [backup args...]
   python -m redshift_export move [move args...]
+  python -m redshift_export scan
 
 Also available:
   python -m redshift_export.backup
   python -m redshift_export.move
+  python -m redshift_export.scan
 """
 
 
@@ -22,15 +24,21 @@ def main() -> None:
     sys.argv = [f"{sys.argv[0]} {command}", *sys.argv[2:]]
 
     if command == "backup":
-        from .backup_redshift import main as backup_main
+        from .backup import main as backup_main
 
         backup_main()
         return
 
     if command == "move":
-        from .move_backup import main as move_main
+        from .move import main as move_main
 
         move_main()
+        return
+
+    if command in {"scan", "s"}:
+        from .scan import main as scan_main
+
+        scan_main()
         return
 
     print(f"Unknown command: {command}", file=sys.stderr)
