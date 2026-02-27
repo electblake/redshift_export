@@ -1,0 +1,6 @@
+[tools]
+awscli = { version = "latest", symlink_bins = "true" }
+pipx = "latest"
+powershell = "7"
+python = "3.10"
+rclone = "latest"

@@ -5,3 +5,7 @@ Thumbs.db
 *.log
 *.tmp
 exports
+__pycache__
+*.pyc
+.venv
+backoffice-prod-tables.json

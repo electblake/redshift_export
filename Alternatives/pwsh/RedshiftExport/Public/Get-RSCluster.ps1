@@ -1,4 +1,4 @@
-function Get-Redshift {
+function Get-RSCluster {
     [CmdletBinding()]
     param(
         [Parameter()]

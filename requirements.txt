@@ -1,0 +1,6 @@
+boto3
+requests
+tqdm
+argparse
+rclone-python
+textual
