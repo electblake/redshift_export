@@ -2,6 +2,4 @@
 
 __all__ = [
     "backup",
-    "move",
-    "scan",
 ]
